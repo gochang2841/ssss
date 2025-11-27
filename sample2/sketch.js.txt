@@ -1,0 +1,199 @@
+function setup() {
+    createCanvas(600, 400);
+    colorMode(HSB, 360, 100, 100);
+    rectMode(CENTER);
+}
+
+function draw() {
+    background(128);
+    
+    let T = frameCount * 0.05;
+    let H1 = (frameCount * 2) % 360;
+    let S1 = sin(T) * 10;
+    let S2 = sin(T * 2) * 5;
+
+
+    strokeWeight(8);
+    stroke(0, 0, 0);
+    
+    push();
+    translate(0, S2);
+
+    fill(120, 70, 70);
+    quad(100, 100, 500, 100, 470, 200, 130, 200);
+
+
+    stroke(0);
+    strokeWeight(5);
+    fill(255);
+
+    for (let i = 0; i < 11; i++) {
+        let BX = 135 + i * 30;
+        let TX = 143 + i * 30;
+        let HA = S2 * 0.5;
+
+        triangle(
+            BX, 200,
+            BX + 15, 200,
+            TX, 215 + HA 
+        );
+    }
+
+
+    strokeWeight(8);
+    fill(H1, 100, 100);
+    stroke(0);
+
+    let TW = 350 + S1 * 2;
+    ellipse(300, 250, TW, 60);
+
+
+    fill(120, 70, 70);
+    stroke(0);
+
+    let JY = 325 + S1;
+    let JH = 30;
+
+    rect(300, JY, 300, JH); 
+
+    strokeWeight(8);
+    stroke(0);
+    let HW = 150;
+    let HH = 15;
+
+    line(300 - HW, JY - HH, 300 + HW, JY - HH);
+    line(300 + HW, JY - HH, 300 + HW, JY + HH);
+    line(300 + HW, JY + HH, 300 - HW, JY + HH);
+    line(300 - HW, JY + HH, 300 - HW, JY - HH);
+
+
+    stroke(0);
+    strokeWeight(5); 
+    fill(255);
+
+    for (let i = 0; i < 11; i++) {
+        let BX = 135 + i * 30;
+        let TX = 143 + i * 30;
+        let HA = S1;
+        let TY = JY - HH;
+
+        triangle(
+            BX, TY, 
+            BX + 15, TY,
+            TX, TY - 15 - HA 
+        );
+    }
+
+    pop();
+
+    let H2 = (frameCount * 5) % 360; 
+    let EC = color(H2, 100, 100);
+    
+    fill(EC);
+    stroke(0);
+    strokeWeight(8);
+
+    arc(250, 130 + S2 * 0.5, 20, 20, PI, TWO_PI);
+    arc(350, 130 + S2 * 0.5, 20, 20, PI, TWO_PI);
+
+
+    strokeWeight(8);
+    let ER = radians(frameCount * 3) % TWO_PI;
+
+    push();
+    translate(150, 80);
+    rotate(ER);
+    fill(255);
+    ellipse(0, 0, 40, 40); 
+    fill(120, 70, 70); 
+    ellipse(0, 0, 20, 20);
+    pop();
+
+    push();
+    translate(450, 80);
+    rotate(-ER);
+    fill(255);
+    ellipse(0, 0, 40, 40);
+    fill(120, 70, 70); 
+    ellipse(0, 0, 20, 20);
+    pop();
+
+
+    strokeWeight(5);
+
+    let C1S = 30 + sin(T * 3) * 15;
+    fill(255);
+    stroke(0);
+    ellipse(550 + S1, 120, C1S, C1S);
+
+    let H3 = (frameCount * 5) % 360;
+    fill(color(H3, 100, 100));
+    stroke(0);
+    ellipse(50, 200 + S1, 30, 30);
+
+    let C3S = 30 + sin(T * 0.5) * 15;
+    fill(60, 100, 100);
+    stroke(0);
+    ellipse(20, 280, C3S, C3S);
+
+    let H4 = (frameCount * -1) % 360;
+    fill(color(H4, 80, 80));
+    stroke(0);
+    ellipse(580 + S2, 290, 40, 40);
+    fill(color((H4 + 90) % 360, 100, 100));
+    stroke(0);
+    ellipse(580 + S2, 290, 20, 20);
+
+    let SR1 = radians(frameCount * 5);
+    push();
+    translate(80, 127.5);
+    rotate(SR1);
+    
+    let H5 = (frameCount * 4) % 360;
+    let SF1 = color(H5, 80, 100);
+    let SS1 = color((H5 + 180) % 360, 80, 100);
+    
+    fill(SF1);
+    stroke(SS1);
+    
+    triangle(0, -27.5, -26, 17.5, 26, 17.5);
+    
+    stroke(255);
+    line(0, 26.5, -21, -9.5);
+    line(-21, -9.5, 21, -9.5);
+    line(21, -9.5, 0, 26.5);
+
+    pop();
+
+    let SR2 = radians(frameCount * -5);
+    let SC2 = 1 + sin(T * 0.5) * 0.5;
+    push();
+    translate(580, 198);
+    rotate(SR2);
+    scale(SC2);
+    
+    let H6 = (frameCount * -2) % 360;
+    let SF2 = color(H6, 100, 100);
+    
+    fill(SF2);
+    stroke(255);
+    
+    triangle(0, -18, -17, 12, 17, 12);
+    
+    stroke(255);
+    line(0, 18, -14, -6);
+    line(-14, -6, 14, -6);
+    line(14, -6, 0, 18);
+
+    pop();
+
+    fill(0);
+    stroke(0);
+    strokeWeight(1);
+}
+
+function keyPressed() { 
+    if (key === 's') {
+        saveGif('mySketch', 5); // 5초 동안의 프레임을 gif 파일로 저장 
+    } 
+}

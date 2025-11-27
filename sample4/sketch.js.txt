@@ -1,0 +1,123 @@
+let capColorR = 255;
+let capColorG = 230;
+let capColorB = 128;
+
+let eyeOffsetX = 0;
+let eyeOffsetY = 0;
+
+function setup() {
+  createCanvas(600, 400);
+}
+
+function draw() {
+  background(220);
+  
+  let x = width / 2;
+  let y = height / 2;
+  let eyeY = y - 50;
+
+  let capColor = color(capColorR, capColorG, capColorB);
+  
+  let earringColor;
+  if (mouseIsPressed) {
+    earringColor = color(255, 215, 0);
+  } else {
+    earringColor = color(0);
+  }
+
+  stroke(0);
+  strokeWeight(2);
+  fill(255, 224, 189);
+  beginShape();
+  vertex(x - 120, y - 100);
+  vertex(x + 120, y - 100);
+  vertex(x + 120, y + 100);
+  vertex(x, y + 180);
+  vertex(x - 120, y + 100);
+  endShape(CLOSE);
+
+  fill(255, 224, 189);
+  ellipse(x - 140, y + 20, 30, 40);
+  ellipse(x + 140, y + 20, 30, 40);
+
+  fill(earringColor);
+  noStroke();
+  ellipse(x - 140, y + 40, 8, 8);
+  ellipse(x + 140, y + 40, 8, 8);
+
+  stroke(0);
+  strokeWeight(2);
+  fill(capColor);
+  rectMode(CENTER);
+  rect(x, y - 120, 260, 40);
+  arc(x, y - 140, 260, 80, PI, TWO_PI);
+  arc(x, y - 100, 200, 40, 0, PI);
+
+  stroke(0);
+  strokeWeight(2);
+  fill(255);
+  ellipse(x - 50, eyeY, 30, 30);
+  ellipse(x + 50, eyeY, 30, 30);
+
+  fill(0);
+  let mousePupilX = map(mouseX, 0, width, -5, 5);
+  let mousePupilY = map(mouseY, 0, height, -5, 5);
+  
+  let finalPupilX = mousePupilX + eyeOffsetX;
+  let finalPupilY = mousePupilY + eyeOffsetY;
+  
+  let movementLimit = 10;
+
+  let leftPupilX = x - 50 + constrain(finalPupilX, -movementLimit, movementLimit);
+  let leftPupilY = eyeY + constrain(finalPupilY, -movementLimit, movementLimit);
+  
+  let rightPupilX = x + 50 + constrain(finalPupilX, -movementLimit, movementLimit);
+  let rightPupilY = eyeY + constrain(finalPupilY, -movementLimit, movementLimit);
+
+  ellipse(leftPupilX, leftPupilY, 15, 15);
+  ellipse(rightPupilX, rightPupilY, 15, 15);
+
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  line(x, y - 30, x, y + 10);
+
+  fill(150, 0, 50);
+  stroke(0);
+  arc(x, y + 50, 80, 20, 0, PI);
+  noFill();
+  arc(x, y + 55, 70, 10, 0, PI);
+}
+
+function keyPressed() {
+  if (key === 'R' || key === 'r') {
+    capColorR = 255; capColorG = 0; capColorB = 0;
+  } else if (key === 'G' || key === 'g') {
+    capColorR = 0; capColorG = 255; capColorB = 0;
+  } else if (key === 'B' || key === 'b') {
+    capColorR = 0; capColorG = 0; capColorB = 255;
+  } else if (key === 'Y' || key === 'y') {
+    capColorR = 255; capColorG = 230; capColorB = 128;
+  } else if (key === 's' || key === 'S') {
+    saveGif('interactive_face', 10);
+  }
+  
+  if (keyCode === LEFT_ARROW) {
+    eyeOffsetX = -5;
+  } else if (keyCode === RIGHT_ARROW) {
+    eyeOffsetX = 5;
+  } else if (keyCode === UP_ARROW) {
+    eyeOffsetY = -5;
+  } else if (keyCode === DOWN_ARROW) {
+    eyeOffsetY = 5;
+  }
+}
+
+function keyReleased() {
+  if (keyCode === LEFT_ARROW || keyCode === RIGHT_ARROW) {
+    eyeOffsetX = 0;
+  }
+  if (keyCode === UP_ARROW || keyCode === DOWN_ARROW) {
+    eyeOffsetY = 0;
+  }
+}

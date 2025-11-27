@@ -1,0 +1,68 @@
+function setup() {
+  createCanvas(600, 400);
+}
+
+function draw() {
+  background(220);
+  stroke(0);
+  strokeWeight(2);
+
+  let x = width / 2;
+  let y = height / 2;
+
+  fill(255, 224, 189);
+  beginShape();
+  vertex(x - 120, y - 100);
+  vertex(x + 120, y - 100);
+  vertex(x + 120, y + 100);
+  vertex(x, y + 180);
+  vertex(x - 120, y + 100);
+  endShape(CLOSE);
+
+  fill(255, 224, 189);
+  stroke(0);
+  ellipse(x - 140, y + 20, 30, 40);
+  ellipse(x + 140, y + 20, 30, 40);
+
+  fill(0);
+  noStroke();
+  ellipse(x - 140, y + 40, 8, 8);
+  ellipse(x + 140, y + 40, 8, 8);
+
+  let capColor = color(255, 230, 128);
+  let brimColor = color(255, 240, 170);
+
+  fill(capColor);
+  stroke(0);
+  strokeWeight(2);
+  rectMode(CENTER);
+  rect(x, y - 120, 260, 40);
+
+  arc(x, y - 140, 260, 80, PI, TWO_PI);
+
+  fill(brimColor);
+  stroke(0);
+  strokeWeight(2);
+  arc(x, y - 100, 200, 40, 0, PI);
+
+  let eyeY = y - 50;
+  fill(255);
+  stroke(0);
+  strokeWeight(2);
+  ellipse(x - 50, eyeY, 30, 30);
+  ellipse(x + 50, eyeY, 30, 30);
+  fill(0);
+  ellipse(x - 50, eyeY, 15, 15);
+  ellipse(x + 50, eyeY, 15, 15);
+
+  noFill();
+  stroke(0);
+  strokeWeight(2);
+  line(x, y - 30, x, y + 10);
+
+  fill(150, 0, 50);
+  stroke(0);
+  arc(x, y + 50, 80, 20, 0, PI);
+  noFill();
+  arc(x, y + 55, 70, 10, 0, PI);
+}
